@@ -1,0 +1,841 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: #333;
+  background-image: linear-gradient(to top left, #753682 0%, #bf2e34 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* LAYOUT */
+main {
+  position: relative;
+  width: 100rem;
+  max-width: 100%;
+  height: 60rem;
+  background-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(200px);
+  -webkit-backdrop-filter: blur(200px);
+  box-shadow: 0 3rem 5rem rgba(0, 0, 0, 0.25);
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+}
+
+.player {
+  flex: 50%;
+  padding: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.75s;
+}
+
+/* ELEMENTS */
+.name {
+  position: relative;
+  font-size: 4rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  word-spacing: 2px;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.score {
+  font-size: 8rem;
+  font-weight: 300;
+  color: #c7365f;
+  margin-bottom: auto;
+}
+
+.player--active {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+.player--active .name {
+  font-weight: 700;
+}
+.player--active .score {
+  font-weight: 400;
+}
+
+.player--active .current {
+  opacity: 1;
+}
+
+.current {
+  background-color: #c7365f;
+  opacity: 0.8;
+  border-radius: 9px;
+  color: #fff;
+  width: 65%;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.75s;
+}
+
+.current-label {
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-size: 1.7rem;
+  color: #ddd;
+}
+
+.current-score {
+  font-size: 3.5rem;
+}
+
+/* ABSOLUTE POSITIONED ELEMENTS */
+.btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #444;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 400;
+  transition: all 0.2s;
+  white-space: nowrap;
+
+  background-color: white;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  padding: 0.7rem 2.5rem;
+  border-radius: 50rem;
+  box-shadow: 0 1.75rem 3.5rem rgba(0, 0, 0, 0.1);
+}
+
+.btn::first-letter {
+  font-size: 2.4rem;
+  display: inline-block;
+  margin-right: 0.7rem;
+}
+
+.btn--new {
+  top: 4rem;
+}
+.btn--roll {
+  top: 39.3rem;
+}
+.btn--hold {
+  top: 46.1rem;
+}
+
+.btn:active {
+  transform: translate(-50%, 3px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dice {
+  position: absolute;
+  left: 50%;
+  top: 16.5rem;
+  transform: translateX(-50%);
+  height: 10rem;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.2);
+}
+
+.player--winner {
+  background-color: #2f2f2f;
+}
+
+.player--winner .name {
+  font-weight: 700;
+  color: #c7365f;
+}
+
+/* TABLET & MEDIUM DESKTOP (max-width: 1050px) */
+@media screen and (max-width: 1050px) {
+  html {
+    font-size: 55%;
+  }
+
+  main {
+    width: 95%;
+    max-width: 90rem;
+    height: 56rem;
+  }
+
+  .player {
+    padding: 7rem 3rem 5rem 3rem;
+  }
+
+  .score {
+    font-size: 7rem;
+  }
+
+  .name {
+    font-size: 3.4rem;
+  }
+
+  .current {
+    width: 64%;
+    max-width: 22rem;
+  }
+
+  .btn--new {
+    top: 3.5rem;
+  }
+
+  .btn--roll {
+    top: 36rem;
+  }
+
+  .btn--hold {
+    top: 42.5rem;
+  }
+
+  .dice {
+    top: 15rem;
+    height: 9rem;
+  }
+}
+
+/* SMALL TABLETS (max-width: 768px) */
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 50%;
+  }
+
+  main {
+    width: 100%;
+    max-width: 72rem;
+    height: 52rem;
+  }
+
+  .player {
+    padding: 6rem 2rem 4.5rem 2rem;
+  }
+
+  .name {
+    font-size: 2.8rem;
+  }
+
+  .score {
+    font-size: 6rem;
+  }
+
+  .current {
+    width: 65%;
+    max-width: 19rem;
+    padding: 1.5rem;
+  }
+
+  .current-label {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .current-score {
+    font-size: 2.8rem;
+  }
+
+  .dice {
+    top: 14rem;
+    height: 8rem;
+  }
+
+  .btn {
+    font-size: 1.5rem;
+    padding: 0.6rem 2rem;
+  }
+
+  .btn::first-letter {
+    font-size: 2rem;
+  }
+
+  .btn--new {
+    top: 3rem;
+  }
+
+  .btn--roll {
+    top: 33.5rem;
+  }
+
+  .btn--hold {
+    top: 39.5rem;
+  }
+}
+
+/* MOBILE PHONES PORTRAIT (max-width: 580px) */
+@media screen and (max-width: 580px) {
+  body {
+    padding: 1rem;
+  }
+
+  main {
+    width: 100%;
+    max-width: 44rem;
+    height: auto;
+    min-height: 52rem;
+  }
+
+  .player {
+    padding: 6rem 0.8rem 13.5rem 0.8rem;
+  }
+
+  .name {
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+    word-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+
+  .score {
+    font-size: 4.8rem;
+    margin-bottom: 5.5rem;
+  }
+
+  .current {
+    width: 90%;
+    max-width: 14rem;
+    padding: 1.2rem 0.6rem;
+    border-radius: 8px;
+  }
+
+  .current-label {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .current-score {
+    font-size: 2.4rem;
+  }
+
+  .dice {
+    top: 14.5rem;
+    height: 6.2rem;
+    box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.2);
+  }
+
+  .btn {
+    font-size: 1.3rem;
+    padding: 0.7rem 1.8rem;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+  }
+
+  .btn::first-letter {
+    font-size: 1.7rem;
+    margin-right: 0.4rem;
+  }
+
+  .btn--new {
+    top: 1.5rem;
+  }
+
+  .btn--roll {
+    top: auto;
+    bottom: 7.2rem;
+  }
+
+  .btn--hold {
+    top: auto;
+    bottom: 2rem;
+  }
+}
+
+/* EXTRA SMALL MOBILE (max-width: 360px) */
+@media screen and (max-width: 360px) {
+  body {
+    padding: 0.6rem;
+  }
+
+  main {
+    min-height: 48rem;
+  }
+
+  .player {
+    padding: 5.5rem 0.5rem 12.5rem 0.5rem;
+  }
+
+  .name {
+    font-size: 1.7rem;
+    letter-spacing: 0;
+  }
+
+  .score {
+    font-size: 4rem;
+    margin-bottom: 5rem;
+  }
+
+  .current {
+    width: 92%;
+    max-width: 12.5rem;
+    padding: 1rem 0.4rem;
+  }
+
+  .current-label {
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .current-score {
+    font-size: 2rem;
+  }
+
+  .dice {
+    top: 13.5rem;
+    height: 5.5rem;
+  }
+
+  .btn {
+    font-size: 1.2rem;
+    padding: 0.6rem 1.4rem;
+  }
+
+  .btn::first-letter {
+    font-size: 1.5rem;
+    margin-right: 0.3rem;
+  }
+
+  .btn--new {
+    top: 1.2rem;
+  }
+
+  .btn--roll {
+    bottom: 6.6rem;
+  }
+
+  .btn--hold {
+    bottom: 1.8rem;
+  }
+}
+
+/* MOBILE LANDSCAPE (max-height: 500px and landscape) */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding: 0.8rem;
+  }
+
+  main {
+    width: 98%;
+    max-width: 80rem;
+    height: 94vh;
+    min-height: 32rem;
+    max-height: 42rem;
+  }
+
+  .player {
+    padding: 4.2rem 1.5rem 2rem 1.5rem;
+  }
+
+  .name {
+    font-size: 2.2rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .score {
+    font-size: 4.2rem;
+    margin-bottom: auto;
+  }
+
+  .current {
+    width: 60%;
+    max-width: 15rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .current-label {
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .current-score {
+    font-size: 2rem;
+  }
+
+  .dice {
+    top: 10.5rem;
+    height: 5.8rem;
+  }
+
+  .btn {
+    font-size: 1.3rem;
+    padding: 0.5rem 1.6rem;
+  }
+
+  .btn::first-letter {
+    font-size: 1.6rem;
+    margin-right: 0.4rem;
+  }
+
+  .btn--new {
+    top: 1.2rem;
+  }
+
+  .btn--roll {
+    top: auto;
+    bottom: 5.6rem;
+  }
+
+  .btn--hold {
+    top: auto;
+    bottom: 1.4rem;
+  }
+}
+
+/* Responsive layout refinements */
+@media screen and (min-width: 581px) and (max-width: 900px) {
+  body {
+    padding: clamp(1.2rem, 3vw, 2.4rem);
+  }
+
+  main {
+    width: 100%;
+    height: min(58rem, calc(100dvh - 4rem));
+    min-height: 46rem;
+  }
+
+  .player {
+    min-width: 0;
+    padding-inline: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .name {
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+  }
+
+  .current {
+    width: min(72%, 22rem);
+  }
+}
+
+@media screen and (max-width: 580px) {
+  body {
+    padding: max(1rem, env(safe-area-inset-top))
+      max(1rem, env(safe-area-inset-right))
+      max(1rem, env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+  }
+
+  main {
+    width: 100%;
+    min-height: max(48rem, calc(100svh - 2rem));
+    border-radius: 1.2rem;
+  }
+
+  .player {
+    min-width: 0;
+    padding-inline: clamp(0.6rem, 3vw, 1.5rem);
+  }
+
+  .name {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+  }
+
+  .score {
+    font-size: clamp(3.8rem, 12vw, 5.6rem);
+  }
+
+  .current {
+    width: min(94%, 15rem);
+  }
+
+  .btn {
+    min-height: 4.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  main {
+    min-height: max(46rem, calc(100svh - 1.2rem));
+  }
+
+  .player {
+    padding-inline: 0.4rem;
+  }
+
+  .current {
+    width: 96%;
+  }
+
+  .btn {
+    padding-inline: 1.2rem;
+  }
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  body {
+    min-height: 100dvh;
+    padding: max(0.8rem, env(safe-area-inset-top))
+      max(0.8rem, env(safe-area-inset-right))
+      max(0.8rem, env(safe-area-inset-bottom))
+      max(0.8rem, env(safe-area-inset-left));
+  }
+
+  main {
+    height: max(30rem, calc(100dvh - 1.6rem));
+    min-height: 30rem;
+  }
+
+  .btn {
+    min-height: 4rem;
+  }
+}
+
+/* Center each player's name, total score, and current score as one group. */
+@media screen and (min-width: 320px) and (max-width: 1600px) {
+  .player {
+    justify-content: center;
+    padding-block: 7rem 9rem;
+  }
+
+  .name {
+    width: 100%;
+    text-align: center;
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+  }
+
+  .score {
+    line-height: 1.05;
+    margin: 0 0 clamp(2.5rem, 5vh, 4.5rem);
+  }
+
+  .current {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 9.5rem;
+    width: min(70%, 24rem);
+    margin-inline: auto;
+    padding: 1.6rem;
+  }
+
+  .current-label,
+  .current-score {
+    margin: 0;
+    line-height: 1.2;
+  }
+}
+
+@media screen and (max-width: 580px) {
+  .player {
+    padding: 7rem 0.8rem 13.5rem;
+  }
+
+  .name {
+    font-size: clamp(1.8rem, 4.8vw, 2.4rem);
+    letter-spacing: 0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .score {
+    font-size: clamp(4rem, 11vw, 5.6rem);
+    margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .current {
+    width: min(94%, 15rem);
+    min-height: 7.6rem;
+    padding: 1.2rem 0.6rem;
+  }
+
+  .current-label {
+    font-size: 1.2rem;
+  }
+
+  .current-score {
+    font-size: 2.5rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .player {
+    padding-inline: 0.4rem;
+  }
+
+  .name {
+    font-size: 1.65rem;
+  }
+
+  .current {
+    width: 96%;
+  }
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .player {
+    padding-block: 4.5rem 6rem;
+  }
+
+  .score {
+    margin-bottom: 2rem;
+  }
+
+  .current {
+    min-height: 7rem;
+    padding: 0.8rem 1rem;
+  }
+}
+
+/* Give the mobile game card breathing room and balance the controls. */
+@media screen and (max-width: 580px) {
+  body {
+    padding-block: max(2rem, env(safe-area-inset-top)) max(2rem, env(safe-area-inset-bottom));
+  }
+
+  main {
+    min-height: max(44rem, calc(100svh - 8rem));
+  }
+
+  .btn--new {
+    top: 2.4rem;
+  }
+
+  .btn--roll {
+    bottom: 8rem;
+  }
+
+  .btn--hold {
+    bottom: 3rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  main {
+    min-height: max(42rem, calc(100svh - 8rem));
+  }
+}
+
+@media screen and (max-width: 700px) and (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding-block: 1rem;
+  }
+
+  main {
+    min-height: 30rem;
+  }
+
+  .btn--new {
+    top: 1.8rem;
+  }
+
+  .btn--roll {
+    bottom: 6.2rem;
+  }
+
+  .btn--hold {
+    bottom: 2rem;
+  }
+}
+
+/* Slightly roomier mobile frame with a tighter lower control pair. */
+@media screen and (max-width: 580px) {
+  body {
+    padding-block: max(3rem, env(safe-area-inset-top)) max(3rem, env(safe-area-inset-bottom));
+  }
+
+  main {
+    min-height: max(42rem, calc(100svh - 12rem));
+  }
+
+  .btn--new {
+    top: 2.8rem;
+  }
+
+  .btn--roll {
+    bottom: 6.5rem;
+  }
+
+  .btn--hold {
+    bottom: 2.8rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  main {
+    min-height: max(40rem, calc(100svh - 12rem));
+  }
+}
+
+@media screen and (max-width: 700px) and (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding-block: 1.2rem;
+  }
+
+  main {
+    min-height: 29rem;
+  }
+
+  .btn--new {
+    top: 2rem;
+  }
+
+  .btn--roll {
+    bottom: 5.6rem;
+  }
+
+  .btn--hold {
+    bottom: 2rem;
+  }
+}
+
+/* Separate and lift the lower controls; lower the new-game control slightly. */
+@media screen and (max-width: 580px) {
+  .btn--new {
+    top: 3.4rem;
+  }
+
+  .btn--roll {
+    bottom: 9rem;
+  }
+
+  .btn--hold {
+    bottom: 3.5rem;
+  }
+}
+
+@media screen and (max-width: 700px) and (max-height: 500px) and (orientation: landscape) {
+  .btn--new {
+    top: 2.4rem;
+  }
+
+  .btn--roll {
+    bottom: 6.8rem;
+  }
+
+  .btn--hold {
+    bottom: 2.3rem;
+  }
+}
